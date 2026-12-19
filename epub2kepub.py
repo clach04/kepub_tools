@@ -5,6 +5,7 @@ from __future__ import print_function
 # HTML manipulations from koboish,
 # http://dsandrei.blogspot.fr/2012/07/koboish-ebooks.html
 
+import logging
 import os
 import re
 import sys
@@ -16,6 +17,9 @@ TAG_RE = re.compile(r"^(p|h[1-6])$")
 
 # Preserve default XHTML namespace on output instead of ns0:
 ET.register_namespace("", XHTML_NS)
+
+log = logging.getLogger(__name__)
+logging.basicConfig()
 
 
 def _local_name(tag):
@@ -96,6 +100,8 @@ def kobo_convert_file(filename, destdir):
                         out_data = b'<?xml version="1.0" encoding="utf-8"?>\n' + out_data
                     ozf.writestr(name, out_data)
                 except ET.ParseError:
+                    #log.warn('XML parse error, input (and output) file malformed, writting as-is')  # TODO more details
+                    log.warning('XML parse error, input (and output) file malformed, writting as-is: %r', (name[:30], data[:30]))  # NOTE truncated but not made clear truncated in log
                     # Fallback if a file isn't well-formed XML (e.g., HTML5 fragments)
                     ozf.writestr(name, data)
             else:
