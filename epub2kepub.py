@@ -88,9 +88,13 @@ def kobo_convert_file(filename, destdir):
     inf = zipfile.ZipFile(filename, "r")
     ozf = zipfile.ZipFile(outbookname, "w")
 
+    compresslevel = 9  # Assume API will ignore this for stored files
+    #compresslevel = 22
     try:
         for name in inf.namelist():
-            compression = zipfile.ZIP_STORED  # play it safe...
+            compression = zipfile.ZIP_STORED  # play it safe... mimetype MUST be stored, as-is
+            if name.lower().endswith(".css"):
+                compression = zipfile.ZIP_DEFLATED
             if name.endswith(".html") or name.endswith(".xhtml"):
                 compression = zipfile.ZIP_DEFLATED
                 data = inf.read(name)
@@ -100,14 +104,14 @@ def kobo_convert_file(filename, destdir):
                     out_data = ET.tostring(root, encoding="utf-8", method="xml")
                     if not out_data.startswith(b"<?xml"):
                         out_data = b'<?xml version="1.0" encoding="utf-8"?>\n' + out_data
-                    ozf.writestr(name, out_data, compress_type=compression)
+                    ozf.writestr(name, out_data, compress_type=compression, compresslevel=compresslevel)
                 except ET.ParseError:
                     #log.warn('XML parse error, input (and output) file malformed, writting as-is')  # TODO more details
                     log.warning('XML parse error, input (and output) file malformed, writting as-is: %r', (name[:30], data[:30]))  # NOTE truncated but not made clear truncated in log
                     # Fallback if a file isn't well-formed XML (e.g., HTML5 fragments)
-                    ozf.writestr(name, data, compress_type=compression)
+                    ozf.writestr(name, data, compress_type=compression, compresslevel=compresslevel)
             else:
-                ozf.writestr(name, inf.read(name), compress_type=compression)
+                ozf.writestr(name, inf.read(name), compress_type=compression, compresslevel=compresslevel)
     finally:
         inf.close()
         ozf.close()
