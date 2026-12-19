@@ -15,3 +15,10 @@ Validation and fixing
   * To check a book, use [epubveri](https://github.com/veripublica/epubveri) - Rust
       * https://github.com/w3c/epubcheck - java conformance checker
   * To repair one, [epubsana](https://github.com/veripublica/epubsana).
+
+
+### epub2kepub
+
+epub2kepub.py
+
+Based on https://github.com/akkana/scripts/blob/master/ebooks/koboize.py - but stdlib and Python 3 + 2 support, not considered robust and missing many basic features (like; compression, XML sanity checks, koboSpan support).
