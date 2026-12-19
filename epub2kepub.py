@@ -90,7 +90,9 @@ def kobo_convert_file(filename, destdir):
 
     try:
         for name in inf.namelist():
+            compression = zipfile.ZIP_STORED  # play it safe...
             if name.endswith(".html") or name.endswith(".xhtml"):
+                compression = zipfile.ZIP_DEFLATED
                 data = inf.read(name)
                 try:
                     root = ET.fromstring(data)
@@ -98,14 +100,14 @@ def kobo_convert_file(filename, destdir):
                     out_data = ET.tostring(root, encoding="utf-8", method="xml")
                     if not out_data.startswith(b"<?xml"):
                         out_data = b'<?xml version="1.0" encoding="utf-8"?>\n' + out_data
-                    ozf.writestr(name, out_data)
+                    ozf.writestr(name, out_data, compress_type=compression)
                 except ET.ParseError:
                     #log.warn('XML parse error, input (and output) file malformed, writting as-is')  # TODO more details
                     log.warning('XML parse error, input (and output) file malformed, writting as-is: %r', (name[:30], data[:30]))  # NOTE truncated but not made clear truncated in log
                     # Fallback if a file isn't well-formed XML (e.g., HTML5 fragments)
-                    ozf.writestr(name, data)
+                    ozf.writestr(name, data, compress_type=compression)
             else:
-                ozf.writestr(name, inf.read(name))
+                ozf.writestr(name, inf.read(name), compress_type=compression)
     finally:
         inf.close()
         ozf.close()
