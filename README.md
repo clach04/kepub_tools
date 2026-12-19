@@ -1,2 +1,17 @@
 # kepub_tools
+
 Kobo kepub  / epub related notes, tools, and scripts
+
+## Tools
+
+You probably don't want any of the tools here, instead checkout:
+
+  * https://github.com/veripublica/kepubverto - EPUB to KEPUB converter for Kobo e-readers. Rust
+      * https://veripublica.github.io/kepubverto/ - online converter (runs in browser, locally)
+  * https://github.com/pgaskin/kepubify - Fast, standalone EPUB to Kobo EPUB conversion tool. Go
+
+Validation and fixing
+
+  * To check a book, use [epubveri](https://github.com/veripublica/epubveri) - Rust
+      * https://github.com/w3c/epubcheck - java conformance checker
+  * To repair one, [epubsana](https://github.com/veripublica/epubsana).
