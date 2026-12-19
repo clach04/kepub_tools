@@ -74,7 +74,8 @@ def alter_tree(root):
 
 
 def kobo_convert_file(filename, destdir):
-    if not filename.lower().endswith(".epub") and not filename.lower().endswith(".epub2") and not filename.lower().endswith(".epub3"):
+    filename_lower = filename.lower()
+    if not filename_lower.endswith(".epub") and not filename_lower.endswith(".epub2") and not filename_lower.endswith(".epub3"):
         print("%s Doesn't end with .epub" % filename)
         return
 
@@ -93,7 +94,13 @@ def kobo_convert_file(filename, destdir):
     try:
         for name in inf.namelist():
             compression = zipfile.ZIP_STORED  # play it safe... mimetype MUST be stored, as-is
-            if name.lower().endswith(".css"):
+            filename_lower = name.lower()  # TODO consider getting extension
+            # TODO consider compressing xml
+            if filename_lower.endswith(".css"):
+                compression = zipfile.ZIP_DEFLATED
+            if filename_lower.endswith(".ncx"):
+                compression = zipfile.ZIP_DEFLATED
+            if filename_lower.endswith(".opf"):
                 compression = zipfile.ZIP_DEFLATED
             if name.endswith(".html") or name.endswith(".xhtml"):
                 compression = zipfile.ZIP_DEFLATED
