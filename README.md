@@ -9,6 +9,7 @@ You probably don't want any of the tools here, instead checkout:
   * https://github.com/veripublica/kepubverto - EPUB to KEPUB converter for Kobo e-readers. Rust
       * https://veripublica.github.io/kepubverto/ - online converter (runs in browser, locally)
   * https://github.com/pgaskin/kepubify - Fast, standalone EPUB to Kobo EPUB conversion tool. Go
+      * https://pgaskin.net/kepubify/try/ - online converter (runs in browser, locally)
 
 Validation and fixing
 
