@@ -93,7 +93,7 @@ def kobo_convert_file(filename, destdir):
     #compresslevel = 22
     try:
         for name in inf.namelist():
-            compression = zipfile.ZIP_STORED  # play it safe... mimetype MUST be stored, as-is
+            compression = zipfile.ZIP_STORED  # play it safe... mimetype MUST be stored, as-is. I want to leave images (jpeg, jpg, png, etc.) stored too.
             filename_lower = name.lower()  # TODO consider getting extension
             # TODO consider compressing xml
             if filename_lower.endswith(".css"):
