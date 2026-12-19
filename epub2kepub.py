@@ -74,7 +74,7 @@ def alter_tree(root):
 
 
 def kobo_convert_file(filename, destdir):
-    if not filename.lower().endswith(".epub"):
+    if not filename.lower().endswith(".epub") and not filename.lower().endswith(".epub2") and not filename.lower().endswith(".epub3"):
         print("%s Doesn't end with .epub" % filename)
         return
 
