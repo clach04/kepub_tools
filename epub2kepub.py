@@ -73,18 +73,18 @@ def alter_tree(root):
         elem.append(span)
 
 
-def kobo_convert_file(filename, destdir):
+def kobo_convert_file(filename, destdir=None, outbookname=None):
     filename_lower = filename.lower()
     if not filename_lower.endswith(".epub") and not filename_lower.endswith(".epub2") and not filename_lower.endswith(".epub3"):
-        print("%s Doesn't end with .epub" % filename)
-        return
+        raise ValueError("%s Doesn't end with .epub" % filename)
 
-    if destdir:
-        outbookname = os.path.join(
-            destdir, os.path.basename(filename[:-5]) + ".kepub.epub"
-        )
-    else:
-        outbookname = filename[:-5] + ".kepub.epub"
+    if not outbookname:
+        if destdir:
+            outbookname = os.path.join(
+                destdir, os.path.basename(filename[:-5]) + ".kepub.epub"
+            )
+        else:
+            outbookname = filename[:-5] + ".kepub.epub"
 
     inf = zipfile.ZipFile(filename, "r")
     ozf = zipfile.ZipFile(outbookname, "w")
@@ -144,4 +144,8 @@ if __name__ == "__main__":
         print("Koboizing to directory %s" % destdir)
 
     for arg in files:
-        kobo_convert_file(arg, destdir)
+        try:
+            kobo_convert_file(arg, destdir)
+        except ValueError as info:
+            # CLI keeps the old print-and-continue behaviour; library callers get ValueError
+            print(info)
