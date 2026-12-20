@@ -2,6 +2,7 @@
 
 Kobo kepub  / epub related notes, tools, and scripts
 
+
 ## Tools
 
 You probably don't want any of the tools here, instead checkout:
@@ -23,3 +24,16 @@ Validation and fixing
 epub2kepub.py
 
 Based on https://github.com/akkana/scripts/blob/master/ebooks/koboize.py - but stdlib and Python 3 + 2 support, not considered robust and missing many basic features (like; compression, XML sanity checks, koboSpan support).
+
+Possible TODO list:
+
+  * option to zero (to some sort of epoch) dates
+  * Force order of files stored (e.g. metadata as first file, images at start/end, etc.)
+  * class="koboSpan" support
+  * change kobo nesting level around
+  * sentence support for spans
+
+## Resources
+
+  * https://wiki.mobileread.com/wiki/Kepub
+  * https://www.reddit.com/r/kobo/comments/vz3nx6/kepub_vs_epub/
